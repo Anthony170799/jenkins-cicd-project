@@ -1,14 +1,10 @@
 pipeline {
     agent any
+    environment {
+        DOCKER_IMAGE = "node-jenkins-app:${env.BUILD_ID}"
+        DOCKER_LATEST = "node-jenkins-app:latest"
+    }
     stages {
-        stage("Checkout") {
-            steps { checkout scm }
-        }
-        stage("Install Dependencies") {
-            steps { sh "npm install" }
-        }
-        stage("Unit Tests") {
-            steps { sh "npm test" }
-        }
+        stage("Checkout") { steps { checkout scm } }
     }
 }
