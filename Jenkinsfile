@@ -10,5 +10,10 @@ pipeline {
         stage("Install Dependencies") { steps { sh "npm install" } }
         stage("Unit Tests") { steps { sh "npm test" } }
         stage("Build Docker Image") { steps { sh "docker build -t ${DOCKER_IMAGE} -t ${DOCKER_LATEST} ." } }
+        stage("Deploy to EC2") {
+            steps {
+                sh "./deploy.sh ${DOCKER_LATEST} ${DEPLOY_PORT}"
+            }
+        }
     }
 }
