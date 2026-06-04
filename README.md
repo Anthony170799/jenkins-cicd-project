@@ -20,3 +20,16 @@ This project demonstrates an end-to-end CI/CD pipeline using Jenkins to automati
 - **Backend:** Node.js & Express
 - **Infrastructure:** AWS EC2
 
+## How to Setup Webhooks
+To replicate this automated trigger:
+1. Go to your GitHub repository -> **Settings** -> **Webhooks**.
+2. Add a webhook pointing to your Jenkins server: `http://<JENKINS_EC2_IP>:8080/github-webhook/`
+3. Ensure your Jenkins job is configured to "GitHub hook trigger for GITScm polling".
+
+## Local Testing
+To test the Docker container locally:
+```bash
+docker build -t node-jenkins-app:latest .
+docker run -p 3000:3000 node-jenkins-app:latest
+```
+Visit `http://localhost:3000` to see the running application.
